@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile App Project Blueprint</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#182230;--muted:#637083;--line:#e4e9f0;--blue:#315eea;--blue-soft:#edf2ff;--green:#13845b;--green-soft:#eaf8f1;--shadow:0 8px 28px rgba(26,42,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#172b62,#315eea);color:white;padding:42px 22px 34px}
+.hero,.shell{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800;opacity:.8}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:10px 0}.hero p{max-width:720px;color:#e0e8ff;margin:12px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid #ffffff55;background:#ffffff16;border-radius:99px;padding:5px 11px;font-size:12px}
+.shell{padding:24px 18px 60px}.nav{display:flex;gap:8px;flex-wrap:wrap;background:var(--surface);padding:10px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:5}
+.nav button{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nav button.active{background:var(--blue-soft);color:var(--blue)}
+main{margin-top:22px}.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}.panel.active{display:block}
+h2{font-size:25px;line-height:1.2;margin:0 0 8px}h3{font-size:17px;margin:22px 0 8px}.lead{color:var(--muted);margin:0 0 22px}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff}.card h3{margin:5px 0 4px}.icon{font-size:25px}.tag{display:inline-block;border-radius:99px;padding:3px 9px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:800}.tag.green{background:var(--green-soft);color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#f8faff}td{font-size:14px}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:9px;max-width:700px;margin:20px auto}.node{padding:15px 18px;border:1px solid #dce5ff;background:#f3f6ff;border-radius:13px;text-align:center}.node strong{display:block}.node small{color:var(--muted)}.arrow{text-align:center;color:var(--blue);font-size:22px;line-height:1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.code{white-space:pre;overflow:auto;background:#111827;color:#e5edff;padding:18px;border-radius:13px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+ul,ol{padding-left:22px}.list-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0}.list-card strong{display:block}.callout{background:#fff8e7;border:1px solid #f3dfad;border-radius:13px;padding:14px 16px;margin:16px 0}.good{background:var(--green-soft);border:1px solid #ccebdc;border-radius:13px;padding:14px 16px;margin:16px 0}
+.progress{height:8px;background:#e9edf4;border-radius:99px;overflow:hidden;margin:10px 0 18px}.bar{height:100%;width:0;background:var(--green);transition:width .2s}
+.check{display:flex;gap:11px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}.check input{margin-top:5px;accent-color:var(--green);width:17px;height:17px}.check span{flex:1}.check small{display:block;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+a{color:var(--blue)}@media(max-width:650px){.nav{position:static}.nav button{flex:1 1 42%}.two{grid-template-columns:1fr}header{padding-top:32px}}
+@media print{body{background:white}.nav{display:none}.panel{display:block!important;box-shadow:none;break-inside:avoid;margin-bottom:16px}.shell{max-width:none;padding:0}.panel{border:0}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Project documentation · Architecture guide</div>
+<h1>Mobile App Project Blueprint</h1>
+<p>A clear guide to the technologies, architecture, local development environment, project structure and production deployment plan.</p>
+<div class="pills"><span class="pill">React Native + Expo</span><span class="pill">Node.js + TypeScript</span><span class="pill">Firebase Functions v2</span><span class="pill">Prisma + PostgreSQL</span></div>
+</div></header>
+<div class="shell">
+<nav class="nav" aria-label="Blueprint sections">
+<button class="active" data-tab="overview">Overview</button><button data-tab="tech">Technologies</button><button data-tab="architecture">Architecture</button><button data-tab="structure">Folder structure</button><button data-tab="local">Local setup</button><button data-tab="production">Production</button><button data-tab="roadmap">Roadmap</button>
+</nav>
+<main>
+<section class="panel active" id="overview">
+<h2>01. Project overview</h2><p class="lead">We are planning a mobile application with a separate backend, authentication system and relational database. The app's business requirements will be defined before coding starts.</p>
+<div class="grid">
+<div class="card"><div class="icon">📱</div><span class="tag">Mobile frontend</span><h3>React Native + Expo</h3><p class="small">One app codebase for Android and iOS.</p></div>
+<div class="card"><div class="icon">🧩</div><span class="tag">Backend</span><h3>Node.js + TypeScript</h3><p class="small">Express APIs, written in TypeScript.</p></div>
+<div class="card"><div class="icon">🔐</div><span class="tag">Identity</span><h3>Firebase Authentication</h3><p class="small">User registration, login and identity.</p></div>
+<div class="card"><div class="icon">🗄️</div><span class="tag">Data</span><h3>PostgreSQL + Prisma</h3><p class="small">Relational data, queries and migrations.</p></div>
+</div>
+<h3>Development and production at a glance</h3>
+<div class="two">
+<div class="card"><span class="tag green">Local development · ₹0 target</span><h3>Run on your computer</h3><ul><li>Ubuntu WSL + VS Code</li><li>Node.js + TypeScript</li><li>Firebase Auth and Functions Emulators</li><li>PostgreSQL 17 in Docker</li><li>Prisma ORM and Expo</li></ul></div>
+<div class="card"><span class="tag">Production</span><h3>Google Cloud ecosystem</h3><ul><li>Firebase Cloud Functions v2</li><li>Firebase Authentication</li><li>Google Cloud SQL for PostgreSQL</li><li>Mobile app distributed through app stores</li></ul></div>
+</div>
+<div class="callout"><strong>Project status:</strong> Architecture planning. The app's purpose, users, features, database entities and API requirements are not yet defined. No application code has been started.</div>
+</section>
+<section class="panel" id="tech">
+<h2>02. Technologies and why we use them</h2><p class="lead">Each technology has a specific responsibility. This separation keeps the project easier to understand and maintain.</p>
+<table><thead><tr><th>Technology</th><th>Responsibility</th><th>Why we chose it</th></tr></thead><tbody>
+<tr><td><strong>React Native + Expo</strong></td><td>Mobile frontend</td><td>Build Android and iOS apps with a shared React-based codebase. Expo simplifies development and testing.</td></tr>
+<tr><td><strong>TypeScript</strong></td><td>Backend language</td><td>JavaScript plus static type checking, helping catch mistakes earlier and improving maintainability.</td></tr>
+<tr><td><strong>Node.js</strong></td><td>Backend runtime</td><td>Executes our server-side JavaScript produced from TypeScript.</td></tr>
+<tr><td><strong>Express.js</strong></td><td>API framework</td><td>Organizes HTTP routes, middleware, request handling and responses.</td></tr>
+<tr><td><strong>Firebase Authentication</strong></td><td>User identity</td><td>Handles sign-in and identity so we do not build password authentication ourselves.</td></tr>
+<tr><td><strong>Firebase Cloud Functions v2</strong></td><td>Backend hosting</td><td>Runs our HTTP backend in Google's serverless environment.</td></tr>
+<tr><td><strong>PostgreSQL</strong></td><td>Database</td><td>Stores structured application data and relationships.</td></tr>
+<tr><td><strong>Prisma</strong></td><td>ORM and migrations</td><td>Provides a schema-driven way to query PostgreSQL and manage database changes.</td></tr>
+<tr><td><strong>Docker Compose</strong></td><td>Local infrastructure</td><td>Runs PostgreSQL in an isolated local container. We do not need to containerize the Node backend for local development.</td></tr>
+<tr><td><strong>Firebase Emulator Suite</strong></td><td>Local Firebase testing</td><td>Lets us test supported Firebase services locally before deployment.</td></tr>
+<tr><td><strong>Git + GitHub</strong></td><td>Version control</td><td>Tracks changes and stores the project source code.</td></tr>
+</tbody></table>
+<h3>Useful official documentation</h3>
+<ul>
+<li><a href="https://docs.expo.dev/" target="_blank" rel="noopener">Expo</a> · <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener">TypeScript</a> · <a href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noopener">Node.js</a></li>
+<li><a href="https://expressjs.com/" target="_blank" rel="noopener">Express</a> · <a href="https://firebase.google.com/docs/auth" target="_blank" rel="noopener">Firebase Authentication</a> · <a href="https://firebase.google.com/docs/functions" target="_blank" rel="noopener">Cloud Functions</a></li>
+<li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">PostgreSQL</a> · <a href="https://www.prisma.io/docs" target="_blank" rel="noopener">Prisma</a> · <a href="https://docs.docker.com/compose/" target="_blank" rel="noopener">Docker Compose</a></li>
+</ul>
+</section>
+<section class="panel" id="architecture">
+<h2>03. System architecture</h2><p class="lead">The mobile app authenticates with Firebase, then sends its Firebase ID token to our backend API. The backend verifies the token before accessing protected data.</p>
+<div class="flow">
+<div class="node"><strong>📱 React Native + Expo</strong><small>Mobile screens, navigation and user interactions</small></div><div class="arrow">↓</div>
+<div class="two"><div class="node"><strong>Firebase Authentication</strong><small>Login and registration</small></div><div class="node"><strong>Firebase ID token</strong><small>Proof of authenticated identity</small></div></div><div class="arrow">↓</div>
+<div class="node"><strong>Firebase Cloud Functions v2</strong><small>HTTP function runs the Express API</small><br><small>Firebase Admin SDK verifies token · middleware protects routes · services handle business logic · Prisma accesses PostgreSQL</small></div><div class="arrow">↓</div>
+<div class="node"><strong>PostgreSQL database</strong><small>Local: Docker PostgreSQL · Production: Google Cloud SQL</small></div>
+</div>
+<h3>Request flow</h3><ol><li>User signs in through Firebase Authentication.</li><li>The mobile app receives a Firebase ID token.</li><li>The app sends an API request with <code>Authorization: Bearer &lt;ID_TOKEN&gt;</code>.</li><li>Express middleware verifies the token using Firebase Admin SDK.</li><li>Authorized backend logic uses Prisma to query or update PostgreSQL.</li><li>The API returns a response to the mobile app.</li></ol>
+<div class="good"><strong>Security principle:</strong> The mobile app must never connect directly to PostgreSQL. Database credentials and privileged database access stay on the backend.</div>
+</section>
+<section class="panel" id="structure">
+<h2>04. Proposed project folder structure</h2><p class="lead">A monorepo keeps the mobile app and backend in one repository while keeping their code separate.</p>
+<div class="code">my-mobile-project/
+│
+├── apps/
+│   ├── mobile/
+│   │   ├── src/
+│   │   │   ├── components/
+│   │   │   ├── screens/
+│   │   │   ├── navigation/
+│   │   │   ├── services/
+│   │   │   └── hooks/
+│   │   ├── assets/
+│   │   └── package.json
+│   │
+│   └── backend/
+│       └── functions/
+│           ├── src/
+│           │   ├── index.ts
+│           │   ├── app.ts
+│           │   ├── routes/
+│           │   ├── controllers/
+│           │   ├── middleware/
+│           │   ├── services/
+│           │   └── config/
+│           ├── prisma/
+│           │   ├── schema.prisma
+│           │   └── migrations/
+│           ├── package.json
+│           └── tsconfig.json
+│
+├── packages/
+│   └── shared/
+│
+├── infrastructure/
+│   └── docker/
+│       └── docker-compose.yml
+│
+├── firebase.json
+├── .firebaserc
+├── package.json
+├── .gitignore
+└── README.md</div>
+<h3>What goes where?</h3>
+<table><tbody><tr><td><code>apps/mobile</code></td><td>Mobile screens, components, navigation and API client.</td></tr><tr><td><code>functions/src</code></td><td>Express app, Firebase function entry point, routes, controllers and middleware.</td></tr><tr><td><code>functions/prisma</code></td><td>Prisma schema and migration history.</td></tr><tr><td><code>packages/shared</code></td><td>Reusable types or validation definitions, when needed.</td></tr><tr><td><code>infrastructure/docker</code></td><td>Local PostgreSQL Compose configuration.</td></tr><tr><td><code>firebase.json</code></td><td>Firebase CLI and Emulator Suite configuration.</td></tr><tr><td><code>.firebaserc</code></td><td>Firebase project aliases.</td></tr></tbody></table>
+<div class="callout"><strong>Deployment detail:</strong> We will configure the Functions package to build TypeScript and include Prisma Client and its runtime dependencies. We will also run production database migrations as a controlled deployment step, not every time a function starts.</div>
+</section>
+<section class="panel" id="local">
+<h2>05. Local development setup</h2><p class="lead">The goal is to develop and test locally without paying for hosting. The services run independently on your computer.</p>
+<div class="good"><strong>Local cost target: ₹0.</strong> Use emulators and local PostgreSQL. Avoid deploying paid cloud resources during development. Some initial account or project configuration may still be required.</div>
+<div class="list-card"><strong>1. Ubuntu WSL + VS Code</strong><span class="small">Our main workspace. Node.js, npm, Git and Firebase CLI run in Ubuntu.</span></div>
+<div class="list-card"><strong>2. Docker Compose + PostgreSQL</strong><span class="small">Runs the local PostgreSQL database with persistent storage. Docker is not required for the Node.js backend.</span></div>
+<div class="list-card"><strong>3. Firebase Emulator Suite</strong><span class="small">Runs local emulators for Authentication and Cloud Functions.</span></div>
+<div class="list-card"><strong>4. Node.js + Express + TypeScript</strong><span class="small">The backend is built locally and served through the Functions Emulator.</span></div>
+<div class="list-card"><strong>5. Prisma</strong><span class="small">Connects to local PostgreSQL, generates the client and manages schema migrations.</span></div>
+<div class="list-card"><strong>6. Expo</strong><span class="small">Runs the mobile app for testing on an emulator or compatible phone.</span></div>
+<h3>Typical local workflow</h3><div class="flow"><div class="node"><strong>Start local PostgreSQL</strong><small>Docker Compose</small></div><div class="arrow">↓</div><div class="node"><strong>Start Firebase emulators</strong><small>Auth + Functions</small></div><div class="arrow">↓</div><div class="node"><strong>Start Expo</strong><small>Mobile app</small></div><div class="arrow">↓</div><div class="node"><strong>Test the complete app</strong><small>Login → API → database</small></div></div>
+<p class="small">We will make the mobile app use the correct emulator host address for the device or simulator being tested. Emulator networking differs between a physical phone, Android emulator and computer.</p>
+</section>
+<section class="panel" id="production">
+<h2>06. Production deployment</h2><p class="lead">When the application is ready, we will replace local services with managed production services.</p>
+<div class="grid">
+<div class="card"><span class="tag">Mobile</span><h3>Android / iOS release</h3><p class="small">Build and distribute the app through the relevant app stores or approved channels.</p></div>
+<div class="card"><span class="tag">Identity</span><h3>Firebase Authentication</h3><p class="small">Real user accounts and sign-in providers.</p></div>
+<div class="card"><span class="tag">Backend</span><h3>Cloud Functions v2</h3><p class="small">Deploy the compiled backend function and Express API.</p></div>
+<div class="card"><span class="tag">Database</span><h3>Cloud SQL PostgreSQL</h3><p class="small">Managed PostgreSQL with backups and configured connectivity.</p></div>
+</div>
+<h3>Prisma migration workflow</h3><ol><li><strong>Local:</strong> Use <code>prisma migrate dev</code> to create and apply migrations on local PostgreSQL.</li><li><strong>Version control:</strong> Commit <code>schema.prisma</code> and the migration files to Git.</li><li><strong>Production:</strong> Use <code>prisma migrate deploy</code> as a controlled release step against Cloud SQL.</li></ol>
+<h3>Production safeguards</h3><ul><li>Configure Cloud SQL connectivity, permissions and connection pooling for function instances.</li><li>Store secrets in a secure secret manager, not in source code or Git.</li><li>Back up the database and plan recovery before real user data is stored.</li><li>Monitor function errors, database connections and cloud costs.</li><li>Use compatible PostgreSQL major versions locally and in production.</li></ul>
+<div class="callout"><strong>Billing note:</strong> Production Cloud Functions deployment requires the Firebase Blaze plan. Cloud SQL has separate charges, and other Google Cloud usage may also cost money. We will check current pricing and configure budgets before deploying. Free local development does not mean free production hosting.</div>
+</section>
+<section class="panel" id="roadmap">
+<h2>07. Development roadmap</h2><p class="lead">We will learn and build in stages. Tick items as you complete them; this checklist is stored only in this browser session.</p>
+<div><strong id="count">0 of 10 stages completed</strong><div class="progress"><div class="bar" id="bar"></div></div></div>
+<div id="checks"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button id="reset" style="border:1px solid var(--line);background:white;padding:9px 13px;border-radius:9px;cursor:pointer">Reset checklist</button><button onclick="window.print()" style="border:0;background:var(--blue);color:white;padding:9px 13px;border-radius:9px;cursor:pointer">Print / Save PDF</button></div>
+</section>
+</main>
+<footer>Mobile App Project Blueprint · Planning document · Update this guide as requirements are finalized.</footer>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('.nav button')],panels=[...document.querySelectorAll('.panel')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));window.scrollTo({top:document.querySelector('.nav').offsetTop-12,behavior:'smooth'});}));
+const stages=[
+["Requirements analysis","Define the app's purpose, user types and first-version features."],
+["Architecture and database design","Identify data entities, relationships and API responsibilities."],
+["Development environment","Prepare WSL, Node.js, Git, Docker and Firebase CLI."],
+["PostgreSQL + Prisma","Set up local PostgreSQL, Prisma Client and migrations."],
+["Firebase Authentication","Configure Firebase Auth Emulator and the chosen login methods."],
+["Backend setup","Create the Express, TypeScript and Functions v2 structure."],
+["API and security","Implement routes, validation and Firebase ID-token verification."],
+["Mobile application","Build screens, navigation and backend integration."],
+["Testing","Test authentication, APIs, database operations and app flows."],
+["Production deployment","Deploy Functions and migrate the database to Cloud SQL."]
+];
+const checks=document.getElementById('checks'),key='mobileBlueprintProgress';
+let done=new Set();try{done=new Set(JSON.parse(sessionStorage.getItem(key)||'[]'));}catch(e){}
+function render(){checks.innerHTML='';stages.forEach((s,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=done.has(i);input.addEventListener('change',()=>{input.checked?done.add(i):done.delete(i);save();render();});const span=document.createElement('span');span.innerHTML='<strong></strong><small></small>';span.querySelector('strong').textContent=(i+1)+'. '+s[0];span.querySelector('small').textContent=s[1];label.append(input,span);checks.append(label);});document.getElementById('count').textContent=done.size+' of '+stages.length+' stages completed';document.getElementById('bar').style.width=(done.size/stages.length*100)+'%';}
+function save(){try{sessionStorage.setItem(key,JSON.stringify([...done]));}catch(e){}}
+document.getElementById('reset').addEventListener('click',()=>{done.clear();save();render();});render();
+</script>
+</body></html>
